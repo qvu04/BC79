@@ -1,0 +1,33 @@
+h3 {
+    color: green;
+    /* border-duong vien */
+    border: 2px solid blue;
+    font-size: 50px;
+    padding: 40px;
+    /* tren duoi 20, trai phai 50 */
+    margin: 20px 100px;
+    /* opacity: do trong suot 0 =>1; */
+    opacity: 0.9;
+    /* overflow: hidden => xoa di phan thua xung quanh */
+    overflow: hidden;
+    /* display: none => bien mat */
+    /* display: none */
+    /* font-weight: dam nhat cua text */
+    font-weight: 800px;
+    /* border-radious: bo goc */
+
+}
+
+div {
+    width: 500px;
+    height: 30px;
+    background: red;
+    /* border-radious: bo goc */
+    border-radius: 20px;
+}
+
+/* 
+selector {
+key:value
+}
+*/

@@ -1,0 +1,137 @@
+@import url(./_variable.scss);
+
+.container {
+    margin: 0 auto;
+    max-width: 80%;
+}
+
+body {
+    background: $color-white-2;
+}
+
+//mixin ~ tương tự function trong js
+// khi dùng mixin => @include tên_mixin
+@mixin buttonTheme($color) {
+    color: $color;
+    padding: 15px 45px;
+    border-radius: 8px;
+}
+
+@mixin shadowTheme($size) {
+    // 6px 6px 12px #e2ebfc, -6px -6px -12px #fff
+    box-shadow: $size *1px $size * 1px $size * 2px $color-white-3,
+        $size *-1px -$size * -1px $size * 2px $color-white-1;
+    border-radius: 6px;
+
+}
+
+//nested
+header {
+    box-shadow: 0 2px 4px $color-white-3;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: $color-white-2;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+
+        .logo {
+            color: $color-blue-1;
+            font-size: $font-size-1;
+        }
+
+        nav {
+            a {
+                font-size: $font-size-2;
+                color: $color-blue-2;
+                transition: 0.3s;
+                position: relative;
+
+                &:hover,
+                &.active {
+                    // &: đại diện cho thẻ a hoặc là thẻ bọc bên ngoài
+                    color: $color-blue-1;
+                }
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    bottom: -4px;
+                    left: 0;
+                    width: 0;
+                    transition: 0.3s;
+                    height: 4px;
+                    background-color: $color-blue-1;
+                }
+
+                &:hover::before,
+                &.active::before {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+.banner {
+    background-image: url(../image/product-header-bg.jpg);
+    background-size: cover;
+    background-position: bottom;
+
+    h2 {
+        color: $color-blue-1;
+    }
+
+    h3 {
+        color: $color-blue-2;
+    }
+
+    .info {
+        @include buttonTheme($color-blue-1);
+        margin-right: 20px;
+        background: $color-white-1;
+        border: 2px solid $color-blue-1;
+    }
+
+    .shop {
+        @include buttonTheme($color-white-1);
+        background: linear-gradient(120deg, $color-blue-1, $color-blue-3);
+    }
+}
+
+.products {
+    h2 {
+        color: $color-blue-2;
+    }
+
+    .item {
+        @include shadowTheme(6);
+        padding: 40px;
+
+        .content {
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+
+            .price {
+                text-align: right;
+
+                button {
+                    @include shadowTheme(2);
+                    padding: 4px 12px;
+                    color: $color-blue-1
+                }
+            }
+        }
+
+        img {
+            @include shadowTheme(6);
+
+        }
+    }
+}

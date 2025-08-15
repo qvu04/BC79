@@ -1,0 +1,20 @@
+ctrl + b: tắt sidebar
+
+ctrl + /: tạo ghi chú code
+
+ctrl + enter: xuống dòng nhanh
+
+shift + !: tạo nhanh nội dung hmtl DOCTYPE
+
+ctrl + s: lưu file
+
+ctrl + w: đóng file 
+
+ctrl + |: chia đôi màn hình 
+
+crtl + ,: mở setting ==> format on save: khi lưu sẽ luôn format
+
+word wrap: rớt dòng
+ 
+format document with ... => configure default ... => html language
+ alt + mũi tên lên hoặc xuống để di chuyển thẻ 

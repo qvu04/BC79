@@ -1,0 +1,24 @@
+/* goi toi tat ca the h2 trong trang web */
+h2 {
+    color: blue;
+}
+
+/* class => . */
+/* goi toi cac the co class='item-h2' */
+.item-h2 {
+    color: red;
+    font-size: 25px;
+
+}
+
+/* id => # */
+/* goi toi 1 the nao do co id='logo' */
+#logo {
+    color: green;
+    font-size: 40px;
+}
+
+/* cha con: dung the cha goi toi the con */
+div .item-h2 {
+    background: black;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- sweetalert2 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.15.2/dist/sweetalert2.min.css">
+</head>
+
+<body>
+
+    <input type="text" id="number">
+    <button class="btn btn-primary" onclick="submit()">Add</button>
+    <button class="btn btn-primary" onclick="update()">Update</button>
+    <button class="btn btn-primary" onclick="reset()">Reset</button>
+    <table id="list-number">
+        <thead>
+            <tr>
+                <th>Value</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tbody-numbers">
+        </tbody>
+
+
+    </table>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./controller.js"></script>
+    <script src="./index.js"></script>
+
+</body>
+
+</html>

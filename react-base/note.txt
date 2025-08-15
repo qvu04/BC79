@@ -1,0 +1,7 @@
+npm create vite@latest: cài đặt vite bằng npm
+
+npm install : tải node module
+
+npm run dev: khởi chạy dự án
+
+.jsx ~ html + js

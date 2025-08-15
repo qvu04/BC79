@@ -1,0 +1,440 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+}
+
+.container {
+    width: 80%;
+    /* đưa vào giữa màn hình */
+    margin: 0 auto;
+
+}
+
+.header .logo {
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.header a {
+    /* bỏ dấu gạch chân */
+    text-decoration: none;
+    /* chỉnh chữ viết hoa */
+    text-transform: uppercase;
+    margin-left: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    transition: 0.3s;
+}
+
+.header a:hover {
+    color: #da4656;
+}
+
+.header .container .active {
+    color: #da4656;
+}
+
+/* gọi tới thẻ a có class active chứa trong class header:
+.header a.active {
+    color: #da4656;
+} */
+
+/* FLEX BOX : dùng để sắp xếp layout theo hướng ngang / dọc */
+/* flex: đứng tại thẻ cha css */
+.header .container {
+    display: flex;
+    height: 80px;
+    /* trục phụ: (mặc định) dọc ~ align - items */
+    align-items: center;
+    /* trục chính: mặc định - ngang ~ justify-content */
+    justify-content: space-between;
+}
+
+/* start banner */
+.banner {
+    background-image: url(./image-video/home_slider.jpg);
+    /* vh: viewheight là chiều cao browser */
+    height: 100vh;
+    /* khi hình lớn hơn thẻ div */
+    background-repeat: no-repeat;
+    /* chỉnh kích thước */
+    background-size: cover;
+    /* ví trị bg */
+    background-position: center;
+    /* áp dụng flex để đưa nội dung vào giữa và đứng trên 1 cột */
+    display: flex;
+    /* đổi trục chính theo chiều dọc */
+    flex-direction: column;
+    /* đưa vào giữa trục phụ vì flex-direction là column */
+    justify-content: center;
+    /* đưa vào giữa trục chính vì flex-direction là column */
+    align-items: center;
+    text-align: center;
+    color: white;
+
+}
+
+.banner h3 {
+    font-size: 40px;
+}
+
+.banner h2 {
+    font-size: 60px;
+}
+
+.banner button {
+    padding: 15px 30px;
+    border: none;
+    background: #e62b4a;
+    color: white;
+    /* quan sát sự thay đổi */
+    transition: 0.3s;
+}
+
+.banner button:hover {
+    background: #af2239;
+    cursor: pointer;
+    /* cursor: not-allowed; */
+}
+
+/* gọi tới tất cả thẻ con nằm trong banner */
+.banner * {
+    margin: 20px 0;
+}
+
+.banner i {
+    font-size: 30px;
+    /* color: #af2239; */
+    /* Y là trục dọc muốn đi lên trên thì dùng translateY(số âm) và ngược lại */
+    /* transform: translateY(50px); */
+    /* transform: translateY(-50px); */
+    /* X là trục ngang muốn đi bên phải thì dùng translateX(số dương) và ngược lại */
+    /* transform: translateX(50px); */
+    /* transform: translateX(-50px); */
+    /* tên keyframes */
+    animation-name: animte-arrow;
+    /* số lần lặp */
+    animation-iteration-count: infinite;
+    /* tốc độ rơi */
+    animation-duration: 1s;
+}
+
+@keyframes animte-arrow {
+
+    /* trạng thái bắt đầu */
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+        /* scale: phóng to thu nhỏ */
+        /* rotate: xoay  */
+        color: black;
+    }
+
+    /* trạng thái kết thúc */
+    to {
+        opacity: 0;
+        transform: translateY(50px) scale(2) rotate(180deg);
+        color: #e62b4a;
+    }
+}
+
+/* @keyframes animte-arrow2 {
+    0% {
+        color: black;
+        transform: scale(0.5);
+    }
+
+    50% {
+        color: yellow;
+        transform: scale(2);
+    }
+
+    100% {
+        color: blue;
+        transform: scale(3);
+    }
+} */
+
+/* position: relative / position: absolute */
+
+/* position: dùng để di chuyển vị trí của 1 thẻ gồm 3 tiêu chí*/
+
+/* xác định phương hướng: top right bottom left
+   khoảng cách: giá trị dương => ra ngoài/âm => vô trong 
+   cột mốc di chuyển: relative => vị trí hiện tại
+                      absolute => vị trí sẽ theo thẻ cha có position relative
+*/
+/* update header */
+.header {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel {
+    background: #000;
+    /* color: white; */
+    text-align: center;
+    padding: 80px 0;
+}
+
+
+.carousel .carousel_item {
+    position: relative;
+    padding: 0 10px;
+}
+
+.carousel .item_container {
+    background: #fff;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.item_container::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    right: 0;
+    top: -100%;
+    bottom: 0;
+    background: #e62b4a;
+    transition: 0.3s;
+    /* transform: translateY(-100%); */
+}
+
+.carousel .carousel_item .item_container i {
+    font-size: 50px;
+    margin-bottom: 10px;
+    color: #888888;
+}
+
+.carousel .carousel_item .item_container p {
+    font-size: 20px;
+    color: #888888;
+}
+
+.carousel .casourel_context {
+    text-align: center;
+    padding: 20px 0 15px 0;
+}
+
+.carousel .casourel_context .casourel_context_title {
+    color: #af2239;
+    margin-bottom: 20px;
+}
+
+.carousel .casourel_context .casourel_context_text {
+    color: grey;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.carousel .casourel_context h1 {
+    font-size: 40px;
+    color: white;
+}
+
+.slick-dots li button::before {
+    color: #888888;
+    font-size: 14px;
+    opacity: 1;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #e62b4a;
+}
+
+.slick-dots {
+    position: absolute;
+    bottom: -25px;
+}
+
+.item_container:hover::before {
+    /* height: 100%; */
+    /* transform: translateY(0); */
+    top: 0;
+}
+
+/* vi du ve before */
+/* .footer::before {
+    content: "Hello";
+    background: red;
+}
+
+.footer:hover::before {
+    content: "Bye Bye";
+} */
+/* start blogs */
+.blogs {
+    padding: 80px 0;
+}
+
+.blogs_item {
+    position: relative;
+}
+
+.blogs_list {
+    display: grid;
+    /* khoang cach giua cac the con */
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.blogs_list img {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(50%) contrast(50%);
+}
+
+.blogs_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(230, 43, 74, 0.6);
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.blogs_overlay .blogs_search {
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    background: #fff;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.blogs_item:hover .blogs_search {
+    top: 20px;
+}
+
+.blogs_item:hover .blogs_overlay {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.blogs_overlay .blogs_search:hover {
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.6s;
+}
+
+.blogs_overlay .blogs_logo {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    transition: 0.3s;
+}
+
+.blogs_item:hover .blogs_logo {
+    bottom: 30px;
+}
+
+
+.blogs_overlay .blogs_logo h3 {
+    color: grey;
+    margin-bottom: 10px;
+}
+
+.blogs_overlay .blogs_logo p {
+    color: #fff;
+    font-weight: 900;
+}
+
+
+.blogs_text {
+    text-align: center;
+    color: #888888;
+}
+
+.blogs_text h1 {
+    padding: 10px 0 20px 0;
+}
+
+.blogs_text_p {
+    padding-bottom: 60px;
+    font-weight: 800;
+}
+
+.blogs_item.item_1 {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+.blogs_item.item_2 {
+    grid-column: 3 / 5;
+    grid-row: 3 / 5;
+}
+
+.number {
+    padding: 80px 0;
+    background: #000;
+    color: white;
+}
+.number .number_item h2 {
+    margin-bottom: 10px;
+    font-size: 60px;
+}
+
+.number .container {
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+}
+.contact .container {
+display: flex;
+}
+.contact .contact_text {
+    text-align: center;
+}
+.contact .contact_text h1 {
+    margin: 50px 0 20px 0;
+    font-size:50px;
+    font-weight: 500;
+}
+.contact .contact_text p {
+    margin-bottom: 20px;
+    color: #888888;
+}
+.contact_map , .contact_form {
+    width: 50%;
+    height: 400px;
+    margin-top: 20px;
+}
+.contact_form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-left: 20px;
+}
+.contact_form * {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.contact_form textarea {
+    flex-grow: 1;
+}
+.contact_form button {
+    color:#fff;
+    background: #000;
+    margin-bottom: 0;
+}
+.contact_form button:hover {
+    background: #e62b4a;
+    cursor: pointer;
+}

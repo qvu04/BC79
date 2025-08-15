@@ -1,0 +1,108 @@
+body {
+    background: #151837;
+    color: #fff;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.text_gradient {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: #0000;
+    background-image: linear-gradient(270.78deg, #ffa7a9 4.19%, #ff5ea3 96.11%);
+}
+
+/* tailwind viewer */
+.bg-gradient {
+
+    background-image: linear-gradient(270.78deg, #ffa7a9 4.19%, #ff5ea3 96.11%);
+}
+
+.flatform_item {
+    background-color: #212542;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flatform_item img {
+    max-width: 100%;
+    height: auto;
+}
+
+.flatform_item h3 {
+    font-size: 30px;
+}
+
+.flatform_item * {
+    margin: 10px 0;
+}
+
+.flatform_item i {
+    color: rgb(156 163 175);
+    font-size: 28px;
+}
+
+.flatform_item p {
+    font-size: 14px;
+}
+
+.feedback_container {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.slick-dots li button:before {
+    font-size: 20px;
+    color: white;
+    opacity: 1;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #ff5ea3;
+}
+
+.slick-dots {
+    bottom: -50px;
+}
+
+/* min width ~ tối thiểu ~ mobile first */
+/* max width ~ tối đa ~ desktop first */
+/* max-width: tối đa / desktop first / responsive từ màn hình lớn xuống màn hình bé */
+
+@media screen and (max-width: 1024px) {
+
+    /* đoạn code này sẽ có tác dụng khi màn hình < 860px */
+    header {
+        background: blue;
+    }
+}
+
+@media screen and (max-width: 860px) {
+
+    /* đoạn code này sẽ có tác dụng khi màn hình < 860px */
+    header {
+        background: red;
+    }
+}
+
+
+@media screen and (min-width: 680px) {
+
+    /* đoạn code này sẽ có tác dụng khi màn hình < 860px */
+    .banner {
+        background: yellow;
+    }
+}
+
+/* min-width: tối thiểu / mobile first / responsive từ bé đến lớn */
+@media screen and (min-width: 1024px) {
+
+    /* đoạn code này sẽ có tác dụng khi màn hình < 860px */
+    .banner {
+        background: green;
+    }
+}

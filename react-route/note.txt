@@ -1,0 +1,12 @@
+useState : Quản lý state trong component
+
+useParams: lấy tham số từ url trên browser
+
+useEffect: component didMount(lần đầu render), didUpdate (cập nhật component), willUnmount(khi component bị xóa khỏi giao diện)
+
+useSelector: lấy data từ redux về component
+
+useDispatch: lấy action từ component từ redux
+
+action: object chứa data cần đưa lên reducer để update state mới
+

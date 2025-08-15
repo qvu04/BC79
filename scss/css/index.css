@@ -1,0 +1,121 @@
+.container {
+  margin: 0 auto;
+  max-width: 80%;
+}
+
+body {
+  background: #f5f9fe;
+}
+
+header {
+  box-shadow: 0 2px 4px #e2ebfc;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #f5f9fe;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+header .container .logo {
+  color: #2a73dd;
+  font-size: 40px;
+}
+
+header .container nav a {
+  font-size: 20px;
+  color: #1d365e;
+  transition: 0.3s;
+  position: relative;
+}
+
+header .container nav a:hover,
+header .container nav a.active {
+  color: #2a73dd;
+}
+
+header .container nav a::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  transition: 0.3s;
+  height: 4px;
+  background-color: #2a73dd;
+}
+
+header .container nav a:hover::before,
+header .container nav a.active::before {
+  width: 100%;
+}
+
+.banner {
+  background-image: url(../image/product-header-bg.jpg);
+  background-size: cover;
+  background-position: bottom;
+}
+
+.banner h2 {
+  color: #2a73dd;
+}
+
+.banner h3 {
+  color: #1d365e;
+}
+
+.banner .info {
+  color: #2a73dd;
+  padding: 15px 45px;
+  border-radius: 8px;
+  margin-right: 20px;
+  background: #fff;
+  border: 2px solid #2a73dd;
+}
+
+.banner .shop {
+  color: #fff;
+  padding: 15px 45px;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #2a73dd, #60a4f4);
+}
+
+.products h2 {
+  color: #1d365e;
+}
+
+.products .item {
+  box-shadow: 6px 6px 12px #e2ebfc, 0px 12px #fff;
+  border-radius: 6px;
+  padding: 40px;
+}
+
+.products .item .content {
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.products .item .content .price {
+  text-align: right;
+}
+
+.products .item .content .price button {
+  box-shadow: 2px 2px 4px #e2ebfc, 0px 4px #fff;
+  border-radius: 6px;
+  padding: 4px 12px;
+  color: #2a73dd;
+}
+
+.products .item img {
+  box-shadow: 6px 6px 12px #e2ebfc, 0px 12px #fff;
+  border-radius: 6px;
+}
+
+/*# sourceMappingURL=index.css.map */
